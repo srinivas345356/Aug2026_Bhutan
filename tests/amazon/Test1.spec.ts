@@ -3,7 +3,7 @@ import {test,expect} from "@playwright/test"
 test('Add an item to cart from movie and tv', async ({page}) => {
 
  await page.goto("https://www.amazon.com/")
- await page.waitForTimeout(5000)
+ await page.waitForTimeout(4000)
  //click on dismiss
   try{
  await page.locator("//input[@data-action-type='DISMISS']").click({timeout:5000})
