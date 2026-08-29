@@ -6,7 +6,7 @@ test('Auto login', async ({browser}) => {
    storageState:"./auth.json"
  })
  const page = await context.newPage()
- await page.goto("https://demoblaze.com/")
+ await page.goto("https://demoblaze.com//")
  await page.waitForTimeout(5000)
  
  
