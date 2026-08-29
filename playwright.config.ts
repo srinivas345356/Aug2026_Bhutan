@@ -16,7 +16,7 @@ declare const process: {
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
-  testDir: './tests/amazon',
+  testDir: './tests/PageObjectModel_DDAFW/specFiles',
   expect:{timeout:8000},
   
   timeout:60000,
@@ -26,26 +26,26 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   
   /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
+  retries: process.env.CI ? 2 : 1,
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : 3,
+  workers: process.env.CI ? 1 : 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: [['html'],['allure-playwright']],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: 'on',
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] , headless:false , channel:"chrome",
-        launchOptions:{slowMo:2000}
+      use: { ...devices['Desktop Chrome'] , baseURL:"", headless:false , channel:"chrome",
+        launchOptions:{slowMo:2000}, screenshot:'on', video:'on'
       },
       
     },

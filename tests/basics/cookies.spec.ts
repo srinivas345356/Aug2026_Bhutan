@@ -14,8 +14,9 @@ test('Auto login', async ({browser}) => {
 //http authentication
 
 test.only("http authentication", async ({browser})=>{
-
+    
                 const context =await browser.newContext({
+                
                  httpCredentials:{
                   username:"admin",
                   password:"admin"
